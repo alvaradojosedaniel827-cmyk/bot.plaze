@@ -32,6 +32,24 @@ button[disabled]{opacity:.6;cursor:wait}
 .legal{margin-top:30px;font-size:12px;color:var(--mut);line-height:1.5}
 .legal a{color:var(--gold)}
 .hp{position:absolute;left:-9999px}
+
+/* ===== fondo animado ===== */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg:before,.bg:after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.5}
+.bg:before{background:radial-gradient(circle,rgba(201,169,97,.30),transparent 65%);top:-25vmax;left:-20vmax;animation:bp-d1 16s ease-in-out infinite alternate}
+.bg:after{background:radial-gradient(circle,rgba(227,201,138,.18),transparent 65%);bottom:-30vmax;right:-25vmax;animation:bp-d2 20s ease-in-out infinite alternate}
+.bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,97,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,97,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);animation:bp-grid 14s linear infinite}
+.bg svg{position:absolute;left:0;bottom:6vh;width:100%;height:30vh;opacity:.55}
+.bg path{fill:none;stroke:#C9A961;stroke-width:2;stroke-linecap:round;stroke-dasharray:1800;stroke-dashoffset:1800;animation:bp-line 9s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(201,169,97,.7))}
+.bg .dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#E3C98A;opacity:0;animation:bp-up 9s linear infinite}
+@keyframes bp-d1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes bp-d2{to{transform:translate(-16vmax,-12vmax) scale(1.2)}}
+@keyframes bp-grid{to{background-position:0 44px}}
+@keyframes bp-line{0%{stroke-dashoffset:1800}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1800}}
+@keyframes bp-up{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-70vh);opacity:0}}
+.wrap{position:relative;z-index:1}
+@media (max-width:480px){.wrap{padding:22px 16px calc(48px + env(safe-area-inset-bottom))}h1{word-break:break-word}.card,form{padding:16px}.bg:before,.bg:after{filter:blur(50px)}}
+@media (prefers-reduced-motion:reduce){.bg *,.bg:before,.bg:after{animation:none!important}.bg path{stroke-dashoffset:0}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -39,6 +57,7 @@ fbq('init','836717828837994');fbq('track','PageView');
 </script>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="grid"></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 240 L90 215 L170 235 L260 180 L340 200 L430 130 L520 160 L610 100 L700 130 L790 70 L880 105 L970 50 L1060 80 L1200 20"/></svg><i class="dot" style="left:8%;bottom:5vh;animation-delay:-1s;animation-duration:9s"></i><i class="dot" style="left:22%;bottom:12vh;animation-delay:-4s;animation-duration:11s"></i><i class="dot" style="left:37%;bottom:3vh;animation-delay:-7s;animation-duration:8s"></i><i class="dot" style="left:52%;bottom:9vh;animation-delay:-2s;animation-duration:12s"></i><i class="dot" style="left:66%;bottom:4vh;animation-delay:-6s;animation-duration:10s"></i><i class="dot" style="left:79%;bottom:11vh;animation-delay:-3s;animation-duration:9s"></i><i class="dot" style="left:91%;bottom:6vh;animation-delay:-8s;animation-duration:11s"></i></div>
 <div class="wrap">
   <div class="logo">BOT.PLAZE</div>
   <h1>Analiza el mercado <span>por ti.</span> Míralo operar en vivo.</h1>
