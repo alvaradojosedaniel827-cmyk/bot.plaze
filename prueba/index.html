@@ -50,6 +50,22 @@ button[disabled]{opacity:.6;cursor:wait}
 .wrap{position:relative;z-index:1}
 @media (max-width:480px){.wrap{padding:22px 16px calc(48px + env(safe-area-inset-bottom))}h1{word-break:break-word}.card,form{padding:16px}.bg:before,.bg:after{filter:blur(50px)}}
 @media (prefers-reduced-motion:reduce){.bg *,.bg:before,.bg:after{animation:none!important}.bg path{stroke-dashoffset:0}}
+
+/* ===== velas verdes y rojas + más color ===== */
+.bg canvas#velas{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.5;-webkit-mask-image:linear-gradient(transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 22%,#000 78%,transparent 100%)}
+.bg .gv,.bg .gr{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(80px);opacity:.38}
+.bg .gv{background:radial-gradient(circle,rgba(34,197,94,.55),transparent 65%);bottom:-22vmax;left:-18vmax;animation:bp-d2 18s ease-in-out infinite alternate}
+.bg .gr{background:radial-gradient(circle,rgba(239,68,68,.45),transparent 65%);top:-20vmax;right:-20vmax;animation:bp-d1 22s ease-in-out infinite alternate}
+.vivo{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#ff6b6b;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:bp-vivo 1.2s ease-in-out infinite}
+@keyframes bp-vivo{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}50%{box-shadow:0 0 0 7px rgba(239,68,68,0)}}
+h1 span{background:linear-gradient(90deg,var(--gold2),#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+ul.ben li:before{background:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.8)}
+ul.ben li:nth-child(2):before{background:var(--gold);box-shadow:0 0 10px rgba(201,169,97,.8)}
+form,.card{position:relative;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+form:before,.card:before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#22c55e,var(--gold),#ef4444)}
+.card:nth-of-type(2) h2{color:#4ade80}
+@media (prefers-reduced-motion:reduce){.vivo i,.bg .gv,.bg .gr{animation:none!important}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -57,9 +73,10 @@ fbq('init','836717828837994');fbq('track','PageView');
 </script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="grid"></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 240 L90 215 L170 235 L260 180 L340 200 L430 130 L520 160 L610 100 L700 130 L790 70 L880 105 L970 50 L1060 80 L1200 20"/></svg><i class="dot" style="left:8%;bottom:5vh;animation-delay:-1s;animation-duration:9s"></i><i class="dot" style="left:22%;bottom:12vh;animation-delay:-4s;animation-duration:11s"></i><i class="dot" style="left:37%;bottom:3vh;animation-delay:-7s;animation-duration:8s"></i><i class="dot" style="left:52%;bottom:9vh;animation-delay:-2s;animation-duration:12s"></i><i class="dot" style="left:66%;bottom:4vh;animation-delay:-6s;animation-duration:10s"></i><i class="dot" style="left:79%;bottom:11vh;animation-delay:-3s;animation-duration:9s"></i><i class="dot" style="left:91%;bottom:6vh;animation-delay:-8s;animation-duration:11s"></i></div>
+<div class="bg" aria-hidden="true"><canvas id="velas" aria-hidden="true"></canvas><div class="gv"></div><div class="gr"></div><div class="grid"></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 240 L90 215 L170 235 L260 180 L340 200 L430 130 L520 160 L610 100 L700 130 L790 70 L880 105 L970 50 L1060 80 L1200 20"/></svg><i class="dot" style="left:8%;bottom:5vh;animation-delay:-1s;animation-duration:9s"></i><i class="dot" style="left:22%;bottom:12vh;animation-delay:-4s;animation-duration:11s"></i><i class="dot" style="left:37%;bottom:3vh;animation-delay:-7s;animation-duration:8s"></i><i class="dot" style="left:52%;bottom:9vh;animation-delay:-2s;animation-duration:12s"></i><i class="dot" style="left:66%;bottom:4vh;animation-delay:-6s;animation-duration:10s"></i><i class="dot" style="left:79%;bottom:11vh;animation-delay:-3s;animation-duration:9s"></i><i class="dot" style="left:91%;bottom:6vh;animation-delay:-8s;animation-duration:11s"></i></div>
 <div class="wrap">
   <div class="logo">BOT.PLAZE</div>
+  <div class="vivo"><i></i>EN VIVO</div>
   <h1>Analiza el mercado <span>por ti.</span> Míralo operar en vivo.</h1>
   <p class="sub">Un robot automático para el oro (XAUUSD) en MetaTrader. Míralo operar en un canal privado y decides tú.</p>
   <ul class="ben">
@@ -114,5 +131,6 @@ fbq('init','836717828837994');fbq('track','PageView');
   });
 })();
 </script>
+<script src="velas.js"></script>
 </body>
 </html>
