@@ -116,11 +116,13 @@ fbq('init','836717828837994');fbq('track','PageView');
   var f=document.getElementById('f'),btn=document.getElementById('btn'),msg=document.getElementById('msg');
   var q=new URLSearchParams(location.search),utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
+  function tr(n){try{fbq('trackCustom',n)}catch(_){}}
+  var fo=0;f.addEventListener('focusin',function(){if(!fo){fo=1;tr('FormFocus')}});
   f.addEventListener('submit',function(e){
-    e.preventDefault();msg.textContent='';
+    e.preventDefault();msg.textContent='';tr('FormSubmitClick');
     if(f.web.value)return; // trampa anti-spam
     var d={nombre:f.nombre.value.trim(),email:f.email.value.trim().toLowerCase(),telefono:f.telefono.value.replace(/[^\d+]/g,''),pais:f.pais.value,opera_oro:f.oro.value,utm:utm,pagina:location.pathname};
-    if(!d.nombre||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||d.telefono.replace(/\D/g,'').length<8||!d.pais||!d.opera_oro){msg.textContent='Completa todos los campos con un correo y un teléfono válidos.';return}
+    if(!d.nombre||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||d.telefono.replace(/\D/g,'').length<8||!d.pais||!d.opera_oro){tr('FormInvalid');msg.textContent='Completa todos los campos con un correo y un teléfono válidos.';return}
     var url=(window.PRUEBA_CONFIG||{}).APPS_SCRIPT_URL;
     btn.disabled=true;btn.textContent='Enviando…';
     function ir(){try{sessionStorage.setItem('bp_nombre',d.nombre)}catch(_){}location.href='gracias/'}
