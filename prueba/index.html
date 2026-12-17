@@ -126,8 +126,13 @@ fbq('init','836717828837994');fbq('track','PageView');
     function ir(){try{sessionStorage.setItem('bp_nombre',d.nombre)}catch(_){}location.href='gracias/'}
     if(!url||url.indexOf('PENDIENTE')===0){ir();return}
     // text/plain evita el preflight CORS con Apps Script
-    fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-      .then(ir).catch(function(){btn.disabled=false;btn.textContent='Quiero entrar y ver operar al robot';msg.textContent='No se pudo enviar. Intenta de nuevo.'});
+    var body=JSON.stringify(d),hecho=false;
+    try{localStorage.setItem('bp_pend',body)}catch(_){}
+    function fin(){if(hecho)return;hecho=true;ir()}
+    setTimeout(fin,4000); // si el navegador (p. ej. el de Facebook) no responde, seguimos; gracias/ reintenta el envío
+    fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+      .then(function(){try{localStorage.removeItem('bp_pend')}catch(_){}fin()})
+      .catch(function(){try{navigator.sendBeacon(url,body)}catch(_){}fin()});
   });
 })();
 </script>
