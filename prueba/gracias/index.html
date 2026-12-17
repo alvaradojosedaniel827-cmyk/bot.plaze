@@ -84,6 +84,7 @@ try{if(!localStorage.getItem('bp_lead')){fbq('track','Lead');localStorage.setIte
 </div>
 <script src="../config.js"></script>
 <script>
+  try{var pend=localStorage.getItem('bp_pend'),u=(window.PRUEBA_CONFIG||{}).APPS_SCRIPT_URL;if(pend&&u){fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:pend}).then(function(){localStorage.removeItem('bp_pend')}).catch(function(){try{navigator.sendBeacon(u,pend)}catch(_){}})}}catch(_){}
 (function(){
   var c=window.PRUEBA_CONFIG||{};
   function link(id,u){var a=document.getElementById(id);if(u&&u.indexOf('PENDIENTE')!==0){a.href=u}}
